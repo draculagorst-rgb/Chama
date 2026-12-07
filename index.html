@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pour Chama</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nuit: #1a0f19;
+    --prune: #2e1a2a;
+    --rose: #d19a9f;
+    --papier: #f4e8e2;
+    --brume: #b8a2a6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+
+  body {
+    background:
+      radial-gradient(ellipse at 50% 0%, var(--prune) 0%, transparent 65%),
+      var(--nuit);
+    background-attachment: fixed;
+    color: var(--papier);
+    font-family: "Cormorant Garamond", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ================= PAGE 1 : ENTRER ================= */
+  #page1.active {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2.75rem;
+    padding: 2rem;
+    text-align: center;
+    transition: opacity 0.8s ease;
+  }
+  #page1.sortie { opacity: 0; }
+
+  #page1 h1 {
+    font-weight: 500;
+    font-size: clamp(3rem, 14vw, 6.5rem);
+    line-height: 1;
+    animation: apparition 2s ease both;
+  }
+  #page1 h1 em {
+    display: block;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.42em;
+    color: var(--rose);
+    margin-bottom: 0.6rem;
+  }
+
+  .btn {
+    font-family: "Jost", sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--nuit);
+    background: var(--papier);
+    border: none;
+    border-radius: 999px;
+    padding: 1rem 3rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  .btn:hover { background: var(--rose); }
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+  #entrer { animation: apparition 2s ease 1s both; }
+
+  @keyframes apparition {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ================= PAGE 2 : MEDIA + ENVELOPPE + TEXTE ================= */
+  #fond {
+    position: relative;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--nuit);
+    overflow: hidden;
+  }
+  #fond img, #fond video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #fond::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(26,15,25,0) 55%, var(--nuit) 100%);
+    pointer-events: none;
+  }
+  .descendre {
+    position: absolute;
+    z-index: 2;
+    left: 0; right: 0;
+    bottom: 2.2rem;
+    text-align: center;
+    font-family: "Jost", sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--papier);
+    text-shadow: 0 1px 8px rgba(0,0,0,0.7);
+  }
+  .descendre span {
+    display: block;
+    font-size: 1.4rem;
+    margin-top: 0.3rem;
+    animation: rebond 1.6s ease-in-out infinite;
+  }
+  @keyframes rebond {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(7px); }
+  }
+
+  #page2.active { position: relative; }
+
+  /* --- enveloppe --- */
+  #scene-enveloppe {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+    padding: 2rem;
+  }
+  #scene-enveloppe.ouverte .indice { visibility: hidden; }
+
+  #enveloppe {
+    position: relative;
+    width: min(78vw, 22rem);
+    aspect-ratio: 3 / 2;
+    background: var(--papier);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+    animation: flotte 4s ease-in-out infinite;
+    color: var(--nuit);
+    font-family: inherit;
+  }
+  #enveloppe:focus-visible { outline: 2px solid var(--rose); outline-offset: 6px; }
+
+  /* rabat */
+  #enveloppe .rabat {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 62%;
+    background: #e6d3cc;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+    z-index: 2;
+    border-radius: 6px 6px 0 0;
+  }
+  /* plis du bas */
+  #enveloppe .pli {
+    position: absolute;
+    inset: 0;
+    background: var(--papier);
+    clip-path: polygon(0 100%, 0 0, 50% 58%, 100% 0, 100% 100%);
+    border-radius: 6px;
+    z-index: 1;
+    filter: drop-shadow(0 -1px 0 rgba(46,26,42,0.12));
+  }
+  #enveloppe .cachet {
+    position: absolute;
+    top: 52%; left: 50%;
+    width: 3rem; height: 3rem;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #8f2f45;
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,0.12), 0 3px 8px rgba(0,0,0,0.4);
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    font-size: 1.2rem;
+    color: var(--papier);
+    transition: opacity 0.4s ease;
+  }
+  #enveloppe .signature {
+    position: absolute;
+    left: 0; right: 0; bottom: 9%;
+    text-align: center;
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1rem, 4.2vw, 1.25rem);
+    z-index: 3;
+  }
+  #enveloppe.ouvert { animation: none; }
+  #enveloppe.ouvert .rabat { transform: rotateX(180deg); }
+  #enveloppe.ouvert .cachet { opacity: 0; }
+
+  @keyframes flotte {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+  }
+
+  .indice {
+    font-family: "Jost", sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    color: var(--papier);
+    opacity: 0.8;
+    text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+  }
+
+  /* --- message --- */
+  #message {
+    display: none;
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 30vh;
+  }
+  #message.visible { display: block; animation: fondu 1.2s ease both; }
+  @keyframes fondu { from { opacity: 0; } to { opacity: 1; } }
+
+  #message .titre {
+    font-style: italic;
+    font-weight: 400;
+    font-size: 1.6rem;
+    color: var(--rose);
+    margin-bottom: 2.5rem;
+  }
+  #texte p {
+    font-size: clamp(1.3rem, 4.6vw, 1.55rem);
+    line-height: 1.7;
+    margin-bottom: 1.9rem;
+  }
+
+  .curseur {
+    display: inline-block;
+    width: 2px;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: -0.15em;
+    background: var(--rose);
+    animation: clignote 0.9s steps(1) infinite;
+  }
+  @keyframes clignote { 50% { opacity: 0; } }
+
+  /* --- boutons flottants --- */
+  .flottants {
+    position: fixed;
+    z-index: 5;
+    left: 0; right: 0;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0 1rem;
+    pointer-events: none;
+  }
+  .flottants button {
+    pointer-events: auto;
+    font-family: "Jost", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--papier);
+    background: rgba(26,15,25,0.72);
+    border: 1px solid rgba(244,232,226,0.35);
+    border-radius: 999px;
+    padding: 0.75rem 1.4rem;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .flottants button:hover { border-color: var(--rose); }
+  .flottants button:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+  #toutAfficher { display: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #page1 h1, #entrer, #message.visible, #enveloppe { animation: none; }
+    .curseur { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1 ============ -->
+<section id="page1" class="page active">
+  <h1><em>Pour</em>Chama</h1>
+  <button id="entrer" class="btn" type="button">Entrer</button>
+</section>
+
+<!-- ============ PAGE 2 ============ -->
+<section id="page2" class="page">
+  <div id="fond">
+    <div class="descendre">Fais défiler<span>↓</span></div>
+  </div>
+
+  <div id="scene-enveloppe">
+    <button id="enveloppe" type="button" aria-label="Ouvrir l'enveloppe">
+      <span class="pli"></span>
+      <span class="rabat"></span>
+      <span class="cachet">❤</span>
+      <span class="signature">Created by Mr Dracula</span>
+    </button>
+    <p class="indice">Touche l'enveloppe</p>
+  </div>
+
+  <main id="message" aria-live="polite">
+    <p class="titre">Chama,</p>
+    <div id="texte"></div>
+  </main>
+
+  <div class="flottants">
+    <button id="toutAfficher" type="button">Tout afficher</button>
+    <button id="son" type="button" aria-label="Couper ou remettre la musique">♪ Musique</button>
+  </div>
+</section>
+
+<script>
+  /* =====================================================
+     RÉGLAGES : remplace par tes fichiers
+     (à mettre dans le même dossier que ce fichier HTML)
+     ===================================================== */
+  const MEDIA = {
+    type: 'photo',          // 'photo' ou 'video'
+    src: 'photo.jpg'        // ex. 'photo.jpg' ou 'video.mp4'
+  };
+
+  const MUSIQUES = [
+    'https://files.catbox.moe/l9f25b.mp4',   // musique 1 : joue en premier
+    'https://files.catbox.moe/ogcle0.mp4'    // musique 2 : se lance quand la 1 est terminée
+  ];
+
+  const VOIX = 'https://files.catbox.moe/t4g9wd.mp3';        // la voix qui lit le texte (laisse vide '' pour ne pas en mettre)
+  const VOLUME_NORMAL = 1;        // volume de la musique
+  const VOLUME_BAS = 0.15;        // volume de la musique pendant que la voix lit
+
+  /* vitesse d'écriture : rapide mais lisible */
+  const VITESSE = 24;            // ms par caractère
+  const PAUSE_VIRGULE = 110;     // ms après , ; :
+  const PAUSE_POINT = 320;       // ms après . ! ?
+  const PAUSE_PARAGRAPHE = 700;  // ms entre deux paragraphes
+
+  const paragraphes = [
+    `Chama, j'aimerais que tu retiennes une chose : je t'aime, et c'est peut-être la seule chose que tu as réellement besoin de savoir. Avant même d'avoir eu l'occasion de te connaître, j'avais déjà entendu beaucoup de choses à ton sujet. Des rumeurs, des jugements et des paroles qui auraient pu me donner une tout autre image de toi. Pourtant, j'ai choisi de ne pas me fier à ce que j'entendais, mais de prendre le temps de te découvrir par moi-même. Et au fil de nos conversations, j'ai rencontré une personne bien différente de celle que l'on me décrivait : une femme forte, sensible à sa manière, et surtout incomprise par beaucoup de ceux qui prétendent la connaître.`,
+    `Je ne prétends pas connaître toute ton histoire, ni mesurer tout ce que tu as pu traverser. Mais je sais une chose : tu mérites de connaître autre chose que les déceptions, les jugements et les difficultés de la vie. Je sais que tu as connu des moments difficiles, et même si je ne peux pas réécrire ton passé, j'aimerais avoir la chance de rendre les prochains chapitres de ton histoire beaucoup plus beaux.`,
+    `Je ne veux pas être simplement quelqu'un qui te dit qu'il t'aime. Je veux que mes actes te le rappellent, que ma présence t'apporte de la sérénité et que tu trouves auprès de moi des raisons supplémentaires de sourire. Tu n'as pas toujours besoin de porter le monde sur tes épaules ni de montrer à tout le monde à quel point tu es forte. Tu as aussi le droit d'être comprise, appréciée, respectée et heureuse.`,
+    `Quant aux opinions des autres, elles leur appartiennent. Je n'ai pas choisi de t'aimer à travers leurs récits, alors je ne laisserai pas leurs jugements définir la place que tu occupes dans ma vie. Ce qui compte pour moi, c'est la personne que je découvre chaque jour, celle avec qui je partage mes conversations et celle qui mérite d'être aimée sans avoir constamment à se justifier.`,
+    `Alors, Chama, ne doute pas de la place que tu as dans mon cœur à cause de ce que les autres peuvent raconter. Tu es une femme spéciale, et je veux apprendre à te connaître davantage, sans préjugés, sans comparaison et sans laisser le bruit extérieur nous dicter notre histoire.`,
+    `Je t'aime pour la personne que je découvre, pas pour l'image que les autres ont voulu me présenter de toi. Et s'il y a une chose que je souhaite sincèrement, c'est de contribuer à ton bonheur autant que tu le mérites. ❤️`
+  ];
+
+  /* ---------- éléments ---------- */
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const fond = document.getElementById('fond');
+  const bouton = document.getElementById('entrer');
+  const enveloppe = document.getElementById('enveloppe');
+  const sceneEnv = document.getElementById('scene-enveloppe');
+  const message = document.getElementById('message');
+  const zone = document.getElementById('texte');
+  const btnTout = document.getElementById('toutAfficher');
+  const btnSon = document.getElementById('son');
+  const sansAnimation = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const attendre = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ---------- musique : la 1 puis la 2, puis on reboucle ---------- */
+  const lecteur = new Audio();
+  lecteur.preload = 'auto';
+  let indexMusique = 0;
+  let muet = false;
+
+  function jouerPiste(i) {
+    indexMusique = i % MUSIQUES.length;
+    lecteur.src = MUSIQUES[indexMusique];
+    lecteur.play().catch(() => {});
+  }
+  lecteur.addEventListener('ended', () => jouerPiste(indexMusique + 1));
+  lecteur.addEventListener('error', () => {
+    // fichier manquant : on passe à la suivante sans boucler à l'infini
+    if (MUSIQUES.length > 1 && indexMusique < MUSIQUES.length - 1) jouerPiste(indexMusique + 1);
+  });
+
+  btnSon.addEventListener('click', () => {
+    muet = !muet;
+    if (muet) { lecteur.pause(); btnSon.textContent = '♪ Musique coupée'; }
+    else { lecteur.play().catch(() => {}); btnSon.textContent = '♪ Musique'; }
+  });
+
+  /* ---------- baisse du volume de la musique + voix ---------- */
+  let fondu;
+  function fadeMusique(cible, duree = 1500) {
+    clearInterval(fondu);
+    const depart = lecteur.volume;
+    const t0 = performance.now();
+    fondu = setInterval(() => {
+      const k = Math.min(1, (performance.now() - t0) / duree);
+      lecteur.volume = depart + (cible - depart) * k;
+      if (k >= 1) clearInterval(fondu);
+    }, 50);
+  }
+
+  const voix = new Audio();
+  voix.preload = 'auto';
+  if (VOIX) voix.src = VOIX;
+  voix.addEventListener('ended', () => fadeMusique(VOLUME_NORMAL));
+
+  /* ---------- photo ou vidéo ---------- */
+  function installerMedia() {
+    let el;
+    if (MEDIA.type === 'video') {
+      el = document.createElement('video');
+      el.src = MEDIA.src;
+      el.autoplay = true;
+      el.loop = true;
+      el.muted = true;          // le son vient des musiques
+      el.playsInline = true;
+      el.setAttribute('playsinline', '');
+    } else {
+      el = document.createElement('img');
+      el.src = MEDIA.src;
+      el.alt = '';
+    }
+    el.addEventListener('error', () => el.remove());  // si le fichier manque, on garde le fond uni
+    fond.prepend(el);
+  }
+
+  /* ---------- PAGE 1 → PAGE 2 ---------- */
+  bouton.addEventListener('click', () => {
+    bouton.disabled = true;
+    jouerPiste(0);              // le clic autorise le son
+    page1.classList.add('sortie');
+    setTimeout(() => {
+      page1.classList.remove('active');
+      page2.classList.add('active');
+      installerMedia();
+      window.scrollTo(0, 0);
+    }, 800);
+  });
+
+  /* ---------- écriture du texte ---------- */
+  let toutAfficheDemande = false;
+
+  /* suivi automatique : s'arrête dès que la personne remonte, reprend si elle revient en bas */
+  let suivre = true;
+  let dernierY = 0;
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    const bas = document.documentElement.scrollHeight - (y + window.innerHeight);
+    if (y < dernierY - 2) suivre = false;   // la personne remonte
+    if (bas < 120) suivre = true;           // elle est revenue en bas
+    dernierY = y;
+  }, { passive: true });
+
+  function suivreTexte() {
+    if (suivre) window.scrollTo(0, document.documentElement.scrollHeight);
+  }
+
+  function afficherTout() {
+    toutAfficheDemande = true;
+  }
+  btnTout.addEventListener('click', afficherTout);
+
+  async function ecrire() {
+    const curseur = document.createElement('span');
+    curseur.className = 'curseur';
+
+    // si la voix est chargée, on cale la vitesse pour que le texte finisse avec elle
+    let facteur = 1;
+    if (VOIX && isFinite(voix.duration) && voix.duration > 0) {
+      let estimation = 0;
+      for (const t of paragraphes) {
+        for (const c of t) {
+          estimation += ',;:'.includes(c) ? PAUSE_VIRGULE : '.!?'.includes(c) ? PAUSE_POINT : VITESSE;
+        }
+        estimation += PAUSE_PARAGRAPHE;
+      }
+      facteur = Math.min(3, Math.max(0.5, (voix.duration * 1000) / estimation));
+    }
+    btnTout.style.display = 'inline-block';
+
+    for (const texte of paragraphes) {
+      const p = document.createElement('p');
+      const noeud = document.createTextNode('');
+      p.append(noeud, curseur);
+      zone.appendChild(p);
+
+      if (sansAnimation || toutAfficheDemande) {
+        noeud.data = texte;
+        continue;
+      }
+
+      for (const lettre of texte) {
+        if (toutAfficheDemande) { noeud.data = texte; break; }
+        noeud.data += lettre;
+        suivreTexte();
+        let delai = VITESSE;
+        if (',;:'.includes(lettre)) delai = PAUSE_VIRGULE;
+        if ('.!?'.includes(lettre)) delai = PAUSE_POINT;
+        await attendre(delai * facteur);
+      }
+      if (!toutAfficheDemande) await attendre(PAUSE_PARAGRAPHE * facteur);
+    }
+
+    curseur.remove();
+    btnTout.style.display = 'none';
+    if (voix.paused) fadeMusique(VOLUME_NORMAL);   // pas de voix en cours : la musique reprend
+  }
+
+  /* ---------- tap sur l'enveloppe ---------- */
+  enveloppe.addEventListener('click', () => {
+    if (enveloppe.classList.contains('ouvert')) return;
+    enveloppe.classList.add('ouvert');
+    sceneEnv.classList.add('ouverte');
+    fadeMusique(VOLUME_BAS);                       // la musique descend dès que l'enveloppe est touchée
+    setTimeout(() => {
+      message.classList.add('visible');
+      if (VOIX) voix.play().catch(() => {});
+      ecrire();
+    }, 900);
+  });
+</script>
+</body>
+</html>
